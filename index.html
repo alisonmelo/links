@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prof. Alison Melo (@profalisonmelo) | Links Oficiais</title>
+  <meta
+    name="description"
+    content="Prof. Alison Melo (Tio Alison) — Tech Lead, Arquiteto Full Stack, QA/SDET e Professor de Tecnologia e IA. Aulas, GitHub, setup e contato comercial."
+  />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Prof. Alison Melo (@profalisonmelo)" />
+  <meta
+    property="og:description"
+    content="Código, IA aplicada, QA/Automação e carreira real sem enrolação."
+  />
+  <meta property="og:image" content="avatar.png" />
+
+  <meta name="theme-color" content="#0F172A" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg-primary: #0F172A;
+      --bg-surface: #1E293B;
+      --bg-surface-hover: #263449;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-amber: #F59E0B;
+      --accent-cyan: #38BDF8;
+      --accent-emerald: #10B981;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --radius-card: 16px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+      overflow-x: clip;
+    }
+
+    body {
+      min-height: 100dvh;
+      overflow-x: clip;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.13), transparent 42%),
+        radial-gradient(circle at 82% 8%, rgba(245, 158, 11, 0.11), transparent 38%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      padding: 36px 16px 44px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 520px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Foco visível acessível */
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--accent-amber);
+      outline-offset: 3px;
+    }
+
+    /* Cabeçalho de Identidade */
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .avatar-ring {
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-cyan));
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.65), 0 0 28px rgba(56, 189, 248, 0.18);
+      display: inline-flex;
+    }
+
+    .avatar {
+      display: block;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: var(--bg-surface);
+      border: 3px solid var(--bg-primary);
+    }
+
+    .handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: clamp(1.65rem, 4.5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .bio {
+      max-width: min(42ch, 100%);
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+    }
+
+    .bio strong {
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      list-style: none;
+      margin-top: 2px;
+    }
+
+    .badge {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border-subtle);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* Lista de Links Principais */
+    .links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      list-style: none;
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-block-size: 64px;
+      padding: 14px 16px;
+      border-radius: var(--radius-card);
+      background: rgba(30, 41, 59, 0.88);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-surface-hover);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.45);
+    }
+
+    .link-card.featured {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.96));
+      border: 1.5px solid rgba(245, 158, 11, 0.75);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.12);
+    }
+
+    .link-card.featured:hover {
+      border-color: var(--accent-amber);
+      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.2);
+    }
+
+    .link-icon {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-cyan);
+    }
+
+    .link-card.featured .link-icon {
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .link-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .link-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-title {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .tag-destaque {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--accent-amber);
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .link-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .link-arrow {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(3px);
+      color: var(--text-primary);
+    }
+
+    /* Ações Rápidas (Copiar E-mail Comercial / Compartilhar) */
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-block-size: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: var(--text-primary);
+    }
+
+    .live-status {
+      min-height: 1.25em;
+      text-align: center;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.8rem;
+      color: var(--accent-emerald);
+    }
+
+    /* Ícones Sociais */
+    .social-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .social-link {
+      display: grid;
+      place-items: center;
+      min-inline-size: 46px;
+      min-block-size: 46px;
+      border-radius: 50%;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 4px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-card,
+      .link-arrow,
+      .action-btn,
+      .social-link {
+        transition: none;
+      }
+      .link-card:hover,
+      .social-link:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    CONFIGURAÇÃO RÁPIDA (EDITE AQUI QUANDO PRECISAR):
+    1. E-mail comercial: substitua "contato.profalisonmelo@gmail.com" (no botão 5 e no script abaixo)
+       pelo seu e-mail comercial definitivo. Nunca use telefone ou e-mail pessoal.
+    2. Afiliados Amazon: substitua o href do botão 3 pelo seu link da Amazon Associados / vitrine.
+  -->
+
+  <main>
+    <header class="profile-header">
+      <div class="avatar-ring">
+        <img
+          class="avatar"
+          src="avatar.png"
+          alt="Prof. Alison Melo"
+          width="112"
+          height="112"
+          fetchpriority="high"
+        />
+      </div>
+
+      <span class="handle-pill">@profalisonmelo</span>
+
+      <h1>Prof. Alison Melo</h1>
+
+      <p class="bio">
+        O <strong>Tio Alison</strong> da sala de aula e da trincheira tech.
+        Código, automações com IA, QA e carreira real sem enrolação.
+      </p>
+
+      <ul class="badges" role="list" aria-label="Especialidades">
+        <li class="badge">Tech Lead</li>
+        <li class="badge">QA / Playwright</li>
+        <li class="badge">IA &amp; LLMs</li>
+        <li class="badge">Professor</li>
+      </ul>
+    </header>
+
+    <nav aria-label="Links principais">
+      <ul class="links-list" role="list">
+        <!-- 1. YouTube (Destaque) -->
+        <li>
+          <a
+            class="link-card featured"
+            href="https://youtube.com/@profalisonmelo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </span>
+            <span class="link-body">
+              <span class="link-title-row">
+                <span class="link-title">YouTube — Aulas &amp; Projetos</span>
+                <span class="tag-destaque">Principal</span>
+              </span>
+              <span class="link-subtitle">Playwright, IA aplicada, arquitetura e carreira sem cortes</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </a>
+        </li>
+
+        <!-- 2. GitHub -->
+        <li>
+          <a
+            class="link-card"
+            href="https://github.com/alisonmelo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <span class="link-body">
+              <span class="link-title">GitHub — Códigos &amp; Projetos</span>
+              <span class="link-subtitle">Repositórios públicos, Node.js, TypeScript, Python e QA</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </a>
+        </li>
+
+        <!-- 3. Setup & Livros (TROCAR PELO SEU LINK AMAZON ASSOCIADOS QUANDO ATIVAR) -->
+        <li>
+          <a
+            class="link-card"
+            href="https://www.amazon.com.br/?tag=SEU-ID-AFILIADO-20"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                <path d="M8 21h8"></path>
+                <path d="M12 17v4"></path>
+              </svg>
+            </span>
+            <span class="link-body">
+              <span class="link-title">Meu Setup, Livros &amp; Indicações</span>
+              <span class="link-subtitle">Equipamentos e leituras que realmente recomendo pra estudar</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </a>
+        </li>
+
+        <!-- 4. LinkedIn -->
+        <li>
+          <a
+            class="link-card"
+            href="https://linkedin.com/in/alisonmtmelo"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="7" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </span>
+            <span class="link-body">
+              <span class="link-title">LinkedIn — Trajetória Profissional</span>
+              <span class="link-subtitle">5+ anos em Engenharia, Arquitetura, QA e Docência</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </a>
+        </li>
+
+        <!-- 5. Contato Comercial (TROCAR PELO E-MAIL COMERCIAL DEFINITIVO) -->
+        <li>
+          <a
+            class="link-card"
+            href="mailto:contato.profalisonmelo@gmail.com?subject=Parceria%20%2F%20Publi%20-%20%40profalisonmelo"
+          >
+            <span class="link-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <span class="link-body">
+              <span class="link-title">Parcerias, Publis, UGC &amp; Palestras</span>
+              <span class="link-subtitle">Fale comigo por e-mail comercial</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="quick-actions">
+      <button type="button" class="action-btn" id="copy-email-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+        </svg>
+        Copiar e-mail comercial
+      </button>
+
+      <button type="button" class="action-btn" id="share-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line>
+          <line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line>
+        </svg>
+        Compartilhar links
+      </button>
+    </div>
+
+    <p id="status-msg" class="live-status" aria-live="polite"></p>
+
+    <nav aria-label="Redes sociais">
+      <ul class="social-row" role="list">
+        <li>
+          <a
+            class="social-link"
+            href="https://instagram.com/profalisonmelo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de Prof. Alison Melo"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            class="social-link"
+            href="https://tiktok.com/@profalisonmelo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok de Prof. Alison Melo"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            class="social-link"
+            href="https://youtube.com/@profalisonmelo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube de Prof. Alison Melo"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+              <path d="m10 15 5-3-5-3v6Z"></path>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            class="social-link"
+            href="https://linkedin.com/in/alisonmtmelo"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn de Prof. Alison Melo"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect width="4" height="12" x="2" y="9"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a
+            class="social-link"
+            href="https://lattes.cnpq.br/1854017435786386"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Currículo Lattes de Alison Matheus Teixeira de Melo"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <footer>
+      <p>Recife, PE · Prof. Alison Melo (@profalisonmelo)</p>
+    </footer>
+  </main>
+
+  <script>
+    const COMMERCIAL_EMAIL = 'contato.profalisonmelo@gmail.com';
+    const statusMsg = document.getElementById('status-msg');
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const shareBtn = document.getElementById('share-btn');
+    let clearTimer = null;
+
+    function announceStatus(text) {
+      statusMsg.textContent = text;
+      if (clearTimer) clearTimeout(clearTimer);
+      clearTimer = setTimeout(() => {
+        statusMsg.textContent = '';
+      }, 3200);
+    }
+
+    copyEmailBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(COMMERCIAL_EMAIL);
+        announceStatus('E-mail comercial copiado: ' + COMMERCIAL_EMAIL);
+      } catch {
+        announceStatus('E-mail comercial: ' + COMMERCIAL_EMAIL);
+      }
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Prof. Alison Melo (@profalisonmelo)',
+        text: 'Aulas, GitHub, projetos de IA/QA e links oficiais do Prof. Alison Melo:',
+        url: window.location.href
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch {
+          /* Usuário cancelou ou navegador recusou; tenta copiar abaixo */
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        announceStatus('Link da página copiado!');
+      } catch {
+        announceStatus('Copie o endereço da barra do navegador.');
+      }
+    });
+  </script>
+</body>
+</html>
